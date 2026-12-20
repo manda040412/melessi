@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/* Palet & font dari MELESSI Visual Identity */
+@theme {
+  --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --font-head: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Playfair Display", Georgia, serif;
+  --color-brand: #5a2d0c;
+  /* Chocolate - primary */
+  --color-brand-dark: #3f1e07;
+  --color-gold: #c89b46;
+  /* Accent */
+  --color-cream: #f9f2e6;
+  /* Background */
+  --color-paper: #fffdf9;
+  --color-beige: #e8d8c4;
+  /* Supporting */
+  --color-taupe: #9b7b5b;
+  /* Neutral */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-brand font-sans antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-head;
+}
+
+.btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 font-head text-sm font-semibold transition;
+}
+
+.btn-primary {
+  @apply bg-brand text-white hover:bg-brand-dark;
+}
+
+.btn-outline {
+  @apply border border-brand bg-white/60 text-brand hover:bg-brand hover:text-white;
+}
+
+.btn-wa {
+  @apply bg-[#1faa59] text-white hover:bg-[#178a47];
+}
+
+.btn-sm {
+  @apply !px-4 !py-2 !text-xs;
+}
+
+.card {
+  @apply rounded-2xl border border-beige bg-white;
+}
+
+.page-title {
+  @apply font-head text-3xl font-extrabold text-brand md:text-4xl;
+}
+
+.input {
+  @apply w-full rounded-xl border border-beige bg-white px-4 py-3 text-sm text-brand outline-none placeholder:text-taupe/70 focus:border-brand focus:ring-2 focus:ring-beige;
+}
+
+.pill {
+  @apply cursor-pointer rounded-full border border-beige bg-white px-5 py-2 font-head text-sm font-medium text-brand transition hover:bg-cream;
+}
+
+.pill-active {
+  @apply !border-brand !bg-brand !text-white;
+}
+/* Layout safeguards for narrow phones */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  html {
+    overflow-x: hidden;
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+
+  .btn {
+    padding-inline: 1rem;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .page-title {
+    font-size: clamp(1.5rem, 6vw, 1.875rem);
+    line-height: 1.2;
+  }
+
+  /* Long names and user supplied content should wrap instead of widening pages. */
+  h1,
+  h2,
+  h3,
+  p,
+  a,
+  button,
+  label {
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep horizontally scrollable admin tables usable on narrow screens. */
+  table {
+    white-space: normal;
+  }
+
+  .card {
+    min-width: 0;
+  }
+}
+
+/* Honor reduced motion preferences on mobile and desktop. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .grid.grid-cols-3 > button {
+    padding-inline: 0.25rem;
+    font-size: 0.65rem;
+    line-height: 1.15;
+  }
+}
+
+@media (max-width: 640px) {
+  .fixed.bottom-5.right-5 {
+    right: 1rem;
+    bottom: 1rem;
+    gap: 0.5rem;
+    padding: 0.65rem;
+  }
+}
